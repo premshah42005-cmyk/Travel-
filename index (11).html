@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore India – Discover Beautiful Places</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- All CSS is inside this file -->
+  <style>
+/* ===== Colours ===== */
+:root { --navy: #0b2545; --sky: #dff1fb; --blue: #1479b8; --orange: #ff9f43; --white: #fff; }
+
+/* ===== Basics ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+body { font-family: "Manrope", Arial, sans-serif; line-height: 1.7; color: #435267; background: var(--white); }
+img { display: block; width: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { line-height: 1.2; color: var(--navy); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 28px; }
+p { margin-bottom: 14px; }
+
+/* ===== Reusable ===== */
+.container { width: 90%; max-width: 1140px; margin: 0 auto; }
+.section { padding-top: 84px; padding-bottom: 84px; }
+.tinted { background: var(--sky); }
+.btn { display: inline-block; padding: 11px 24px; border: 2px solid transparent; border-radius: 6px; font: 800 0.95rem "Manrope", Arial, sans-serif; cursor: pointer; transition: 0.3s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-orange { background: var(--orange); color: var(--navy); }
+.btn-navy { background: var(--navy); color: var(--white); }
+.btn-white { border-color: var(--white); color: var(--white); margin-left: 10px; }
+
+/* ===== Navbar (Flexbox) ===== */
+.navbar { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid #dde7ee; }
+.nav-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 74px; }
+.logo { font-size: 1.45rem; font-weight: 800; color: var(--navy); }
+.logo span { color: var(--blue); }
+.nav-links { display: flex; align-items: center; gap: 26px; font-weight: 600; color: var(--navy); }
+.nav-links a:not(.btn):hover, .more:hover { color: var(--blue); }
+#menu-toggle { position: absolute; opacity: 0; }
+.menu-button { display: none; cursor: pointer; font-weight: 800; color: var(--navy); }
+#menu-toggle:focus-visible + .menu-button { outline: 2px solid var(--blue); }
+
+/* ===== Hero ===== */
+.hero { min-height: 85vh; display: flex; align-items: center; color: var(--white);
+  background: linear-gradient(90deg, rgba(11,37,69,0.85), rgba(11,37,69,0.3)),
+    url("https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1800&q=80") center / cover; }
+.hero h1 { color: var(--white); font-size: clamp(2.5rem, 7vw, 5rem); max-width: 720px; margin-bottom: 20px; }
+.hero p { max-width: 520px; font-size: 1.15rem; margin-bottom: 30px; }
+
+/* ===== About ===== */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.about img { height: 440px; border-radius: 16px 16px 120px 16px; }
+.about .btn { margin-top: 10px; }
+
+/* ===== Cards (CSS Grid) ===== */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
+.card { background: var(--white); border: 1px solid #dde7ee; border-radius: 14px; overflow: hidden; transition: 0.3s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(11,37,69,0.14); }
+.card img { height: 230px; }
+.card-body { padding: 22px; }
+.more { font-weight: 800; color: var(--navy); border-bottom: 2px solid var(--orange); }
+.note { margin-top: -18px; margin-bottom: 26px; }
+.price strong { font-size: 1.5rem; color: var(--navy); }
+details .btn { list-style: none; }
+details p { margin-top: 14px; }
+
+/* ===== Why Choose Us ===== */
+.why { background: var(--navy); color: var(--white); }
+.why h2, .why h3 { color: var(--white); }
+.feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.feature { border-top: 3px solid var(--orange); padding-top: 20px; }
+.feature span { font-size: 2rem; }
+.feature h3 { margin: 8px 0; font-size: 1.15rem; }
+
+/* ===== Gallery ===== */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 12px; }
+.gallery figure { overflow: hidden; border-radius: 10px; }
+.gallery img { height: 100%; transition: 0.4s; }
+.gallery figure:hover img { transform: scale(1.07); }
+.gallery .big { grid-column: span 2; grid-row: span 2; }
+.gallery .wide { grid-column: span 4; }
+
+/* ===== Reviews ===== */
+blockquote { background: var(--white); padding: 28px; border-radius: 14px; }
+blockquote footer { font-weight: 800; color: var(--navy); }
+.stars { color: #d97706; letter-spacing: 3px; margin-bottom: 10px; }
+
+/* ===== Contact ===== */
+.contact { display: grid; grid-template-columns: 1fr 2fr; gap: 50px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 30px; background: var(--sky); border-radius: 16px; }
+label { min-width: 0; font-weight: 600; color: var(--navy); }
+input, select, textarea { display: block; width: 100%; padding: 11px; border: 1px solid #b7cddd; border-radius: 6px; background: var(--white); font: inherit; }
+.full { grid-column: 1 / -1; }
+
+/* ===== Footer ===== */
+.footer { background: var(--navy); color: #d6e4f0; padding: 60px 0 24px; overflow-wrap: anywhere; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 30px; }
+.footer h3, .footer .logo { color: var(--white); }
+.footer h3 { margin-bottom: 12px; font-size: 1.05rem; }
+.footer nav a, .footer-grid div > a:not(.logo) { display: block; }
+.footer a:hover { color: var(--orange); }
+.copy { text-align: center; margin-top: 40px; }
+
+/* ===== Tablet ===== */
+@media (max-width: 920px) {
+  .menu-button { display: block; }
+  .nav-links { display: none; width: 100%; flex-direction: column; gap: 12px; padding-bottom: 20px; }
+  #menu-toggle:checked ~ .nav-links { display: flex; }
+  .navbar { max-height: 100vh; overflow-y: auto; }
+  .about, .contact { grid-template-columns: 1fr; }
+  .card-grid, .feature-grid, .footer-grid, .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery .wide { grid-column: span 2; }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+  .section { padding-top: 56px; padding-bottom: 56px; }
+  .card-grid, .feature-grid, .footer-grid, .gallery, form { grid-template-columns: 1fr; }
+  .gallery .big, .gallery .wide { grid-column: auto; grid-row: auto; }
+  .about img { height: 300px; }
+  form { padding: 20px; }
+  .hero .btn { display: block; text-align: center; }
+  .btn-white { margin: 12px 0 0; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar: the checkbox opens the mobile menu without JavaScript -->
+  <header class="navbar">
+    <div class="container nav-row">
+      <a href="#home" class="logo">Explore <span>India</span></a>
+      <input type="checkbox" id="menu-toggle">
+      <label for="menu-toggle" class="menu-button">☰ Menu</label>
+      <nav class="nav-links">
+        <a href="#home">Home</a><a href="#destinations">Destinations</a><a href="#packages">Packages</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-orange">Plan Your Trip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Discover the Beauty of India</h1>
+        <p>From Himalayan valleys to southern backwaters, we plan trips that let you see India at your own pace.</p>
+        <a href="#destinations" class="btn btn-orange">Explore Destinations</a>
+        <a href="#contact" class="btn btn-white">Plan Your Trip</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section container about">
+      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80" alt="Travellers on a scenic road trip">
+      <div>
+        <h2>Travel planned by people who care</h2>
+        <p>Explore India is a travel agency that designs holidays for couples, families and groups of friends.</p>
+        <p>Choose us for honest advice, handpicked stays and one point of contact from your first question to your journey home.</p>
+        <a href="#packages" class="btn btn-navy">See Our Packages</a>
+      </div>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations" class="section tinted">
+      <div class="container">
+        <h2>Popular Destinations</h2>
+        <div class="card-grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=700&q=80" alt="Snowy mountains around Manali">
+          <div class="card-body">
+            <h3>Manali</h3>
+            <p>Pine forests, snow peaks and riverside cafés in Himachal.</p>
+            <a href="#contact" class="more">Explore More</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=700&q=80" alt="Palm-lined beach in Goa">
+          <div class="card-body">
+            <h3>Goa</h3>
+            <p>Sunny beaches, old churches and relaxed evenings.</p>
+            <a href="#contact" class="more">Explore More</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80" alt="Houseboat and palms on the Kerala backwaters">
+          <div class="card-body">
+            <h3>Kerala</h3>
+            <p>Drift through backwaters and green tea country.</p>
+            <a href="#contact" class="more">Explore More</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=700&q=80" alt="Pink sandstone architecture in Jaipur">
+          <div class="card-body">
+            <h3>Jaipur</h3>
+            <p>Forts, palaces and colourful bazaars in the Pink City.</p>
+            <a href="#contact" class="more">Explore More</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=700&q=80" alt="Boats on a lake in Kashmir">
+          <div class="card-body">
+            <h3>Kashmir</h3>
+            <p>Shikara rides, gardens and mountain meadows.</p>
+            <a href="#contact" class="more">Explore More</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=700&q=80" alt="River rafting through white water">
+          <div class="card-body">
+            <h3>Rishikesh</h3>
+            <p>River rafting, yoga and evening aarti by the Ganga.</p>
+            <a href="#contact" class="more">Explore More</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="packages" class="section container">
+      <h2>Tour Packages</h2>
+      <p class="note">Sample prices for demonstration.</p>
+      <div class="card-grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=700&q=80" alt="Boat on a calm mountain lake">
+          <div class="card-body">
+            <h3>Weekend Getaway</h3>
+            <p class="price"><strong>₹7,999</strong> per person · 3 days, 2 nights</p>
+            <p>A short, easy break from city life.</p>
+            <details>
+              <summary class="btn btn-navy">View Details</summary>
+              <p>Includes hotel stay, breakfast and local sightseeing.</p>
+              <a href="#contact" class="more">Enquire now</a>
+            </details>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=80" alt="Family enjoying time outdoors">
+          <div class="card-body">
+            <h3>Family Holiday</h3>
+            <p class="price"><strong>₹18,499</strong> per person · 6 days, 5 nights</p>
+            <p>Comfortable plans with time for all ages.</p>
+            <details>
+              <summary class="btn btn-navy">View Details</summary>
+              <p>Includes family rooms, two meals a day and a private cab.</p>
+              <a href="#contact" class="more">Enquire now</a>
+            </details>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=80" alt="Hikers walking on a mountain trail">
+          <div class="card-body">
+            <h3>Adventure Trip</h3>
+            <p class="price"><strong>₹12,999</strong> per person · 5 days, 4 nights</p>
+            <p>Treks and outdoor days with trained guides.</p>
+            <details>
+              <summary class="btn btn-navy">View Details</summary>
+              <p>Includes camping, meals, a guide and safety gear.</p>
+              <a href="#contact" class="more">Enquire now</a>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section why">
+      <div class="container">
+        <h2>Why Choose Us</h2>
+        <div class="feature-grid">
+        <div class="feature"><span aria-hidden="true">🧭</span><h3>Best Travel Experience</h3><p>Well-paced itineraries with local flavour.</p></div>
+        <div class="feature"><span aria-hidden="true">💰</span><h3>Affordable Packages</h3><p>Clear prices and options for many budgets.</p></div>
+        <div class="feature"><span aria-hidden="true">🚩</span><h3>Experienced Travel Guides</h3><p>Friendly guides who know each region.</p></div>
+        <div class="feature"><span aria-hidden="true">🎧</span><h3>24/7 Customer Support</h3><p>Help is a call away throughout your trip.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section container">
+      <h2>Travel Gallery</h2>
+      <div class="gallery">
+        <figure class="big"><img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80" alt="Taj Mahal in Agra"></figure>
+        <figure class=""><img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=80" alt="Riverside ghats of Varanasi"></figure>
+        <figure class=""><img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=80" alt="Historic city in Rajasthan"></figure>
+        <figure class=""><img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80" alt="High Himalayan landscape"></figure>
+        <figure class=""><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Waves on a sandy beach"></figure>
+        <figure class="wide"><img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80" alt="India Gate in New Delhi"></figure>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section tinted">
+      <div class="container">
+        <h2>What Travellers Say</h2>
+        <div class="card-grid">
+        <blockquote><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Our Kerala trip was smooth from pickup to drop. The houseboat was lovely.”</p><footer>Sneha Iyer</footer></blockquote>
+        <blockquote><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Great planning for our family. My parents never felt rushed.”</p><footer>Amit Verma</footer></blockquote>
+        <blockquote><div class="stars" aria-label="4 out of 5 stars">★★★★☆</div><p>“The Manali trek was superb and our guide was very patient.”</p><footer>Karan Singh</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact form (static: nothing is sent) -->
+    <section id="contact" class="section container contact">
+      <div>
+        <h2>Plan Your Trip</h2>
+        <p>Tell us where you want to go and when.</p>
+        <p><strong>Demo form:</strong> enquiries are not sent.</p>
+      </div>
+      <form>
+        <label>Full Name <input type="text" name="name"></label>
+        <label>Email Address <input type="email" name="email"></label>
+        <label>Phone Number <input type="tel" name="phone"></label>
+        <label>Destination
+          <select name="destination"><option>Manali</option><option>Goa</option><option>Kerala</option><option>Jaipur</option><option>Kashmir</option><option>Rishikesh</option></select>
+        </label>
+        <label>Travel Date <input type="date" name="date"></label>
+        <label>Number of Travellers <input type="number" name="travellers" min="1" value="2"></label>
+        <label class="full">Message <textarea name="message" rows="4"></textarea></label>
+        <button type="button" class="btn btn-orange full">Submit Enquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><a href="#home" class="logo">Explore <span>India</span></a><p>Thoughtfully planned holidays across India.</p></div>
+      <nav><h3>Quick Links</h3><a href="#home">Home</a><a href="#destinations">Destinations</a><a href="#packages">Packages</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav>
+      <nav><h3>Destinations</h3><a href="#destinations">Manali</a><a href="#destinations">Goa</a><a href="#destinations">Kerala</a><a href="#destinations">Kashmir</a></nav>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+910000000000">+91 00000 00000</a>
+        <a href="mailto:hello@exploreindia.example">hello@exploreindia.example</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Explore India. All rights reserved.</p>
+  </footer>
+</body>
+</html>
